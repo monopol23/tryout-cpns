@@ -8,100 +8,135 @@
 <title>Tryout CPNS — Latihan Soal SKD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef3f5; --surface:#ffffff; --surface2:#f7fafb; --ink:#12222e; --muted:#5b7180; --line:#dce6ea;
-  --navy:#0a2e4f; --navy2:#0d3a63; --teal:#07879b; --teal-dark:#066a7a; --teal-soft:#e2f3f5;
-  --gold:#d99a16; --gold-soft:#fdf3da; --green:#15803d; --green-soft:#e6f6ec; --red:#c2413a; --red-soft:#fdecea;
-  --radius:16px; --shadow:0 10px 30px rgba(10,46,79,.10);
+  --bg:#edf1f4; --surface:#ffffff; --surface2:#f3f7f9; --ink:#10222f; --muted:#546b7a; --line:#d8e1e7;
+  --navy:#0a2c49; --navy2:#0f3c63; --navy-deep:#062138;
+  --teal:#0a7d92; --teal-dark:#065d6e; --teal-soft:#dff1f3;
+  --gold:#c9900d; --gold-bright:#f2c14e; --gold-ink:#7c5800; --gold-soft:#fbf0d0;
+  --green:#177245; --green-soft:#e1f3e8; --red:#b3372f; --red-soft:#faE9e7; --red-ink:#8c2b24;
+  --twk-soft:#f9e7e4; --cat-blue:#0b4f8a;
+  --radius:16px; --shadow:0 1px 2px rgba(10,44,73,.05),0 10px 28px rgba(10,44,73,.08);
+  --shadow-lg:0 2px 4px rgba(10,44,73,.06),0 18px 40px rgba(10,44,73,.13);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0b161d; --surface:#122530; --surface2:#0f202c; --ink:#e8f1f4; --muted:#9db4bf; --line:#223c4b;
-  --teal-soft:#123a42; --gold-soft:#3a2f12; --green-soft:#123324; --red-soft:#3d1d1a; --shadow:0 10px 30px rgba(0,0,0,.35);}
+  :root{ --bg:#0a141b; --surface:#12242f; --surface2:#0e1e29; --ink:#e9f2f5; --muted:#9db2be; --line:#223a48;
+  --teal-dark:#6fc7d4; --teal-soft:#10333b; --gold-soft:#38300f; --gold-ink:#ecc35e; --green-soft:#123324; --red-soft:#3a201c; --red-ink:#f0a49c;
+  --twk-soft:#38221e; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35); --shadow-lg:0 2px 4px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45);}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;min-height:44px}
 a{color:var(--teal-dark)}
 h1,h2,h3{line-height:1.2;margin:0}
 p{margin:0}
+::selection{background:var(--teal);color:#fff}
+:focus-visible{outline:3px solid rgba(10,125,146,.5);outline-offset:2px;border-radius:6px}
+svg.icn{width:20px;height:20px;flex:0 0 auto}
+[id]{scroll-margin-top:18px}
 
 /* ===== Layout ===== */
 .layout{display:flex;min-height:100vh}
-.sidebar{width:248px;flex:0 0 248px;background:var(--navy);color:#dcebf3;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px;z-index:30}
-.brand{display:flex;gap:12px;align-items:center;padding:2px 6px 20px}
-.brand-mark{width:44px;height:44px;border-radius:12px;background:var(--teal);display:grid;place-items:center;font-size:22px;flex:0 0 44px}
-.brand b{font-size:16px;color:#fff;display:block;line-height:1.15}
+.sidebar{width:250px;flex:0 0 250px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 88%);color:#dcebf3;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:24px 16px 20px;z-index:30}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px 22px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:8px}
+.brand-mark{width:46px;height:46px;border-radius:13px;background:var(--teal);display:grid;place-items:center;color:#fff;flex:0 0 46px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.25)}
+.brand-mark svg{width:25px;height:25px}
+.brand b{font-family:"Archivo",sans-serif;font-size:16.5px;font-weight:800;color:#fff;display:block;line-height:1.15;letter-spacing:-.01em}
 .brand span{font-size:12px;color:#9fc3d4}
-.nav-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7fa6ba;margin:14px 8px 8px;font-weight:700}
-.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:#cfe2ec;padding:11px 12px;border-radius:11px;font-weight:600;font-size:14.5px;min-height:46px}
-.nav-item:hover{background:rgba(255,255,255,.08)}
-.nav-item.active{background:var(--teal);color:#fff}
-.nav-item .ic{font-size:17px;width:22px;text-align:center}
-.side-foot{margin-top:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+.nav-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#7fa6ba;margin:16px 8px 8px;font-weight:700}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:#cfe2ec;padding:10px 12px;border-radius:11px;font-weight:600;font-size:14.5px;min-height:46px;transition:background .15s,color .15s}
+.nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-item.active{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.nav-item .ic{display:grid;place-items:center;width:22px}
+.nav-item .ic svg{width:20px;height:20px}
+.side-foot{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-top:3px solid var(--gold);border-radius:14px;padding:14px}
 .side-foot b{color:#fff;font-size:13.5px;display:block;margin-bottom:4px}
-.side-foot p{font-size:12.5px;color:#b9d2de}
-.main{flex:1;min-width:0;padding:26px 28px 60px;max-width:1180px;margin:0 auto;width:100%}
+.side-foot p{font-size:12.5px;color:#b9d2de;line-height:1.6}
+.main{flex:1;min-width:0;padding:28px 30px 60px;max-width:1180px;margin:0 auto;width:100%}
 .mobilebar{display:none}
 
 /* ===== Hero ===== */
-.hero{background:var(--navy);border-radius:22px;color:#fff;overflow:hidden;position:relative;padding:30px 32px;margin-bottom:22px}
-.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;border:52px solid rgba(7,135,155,.35)}
-.hero::before{content:"";position:absolute;right:120px;bottom:-110px;width:190px;height:190px;border-radius:50%;background:rgba(217,154,22,.18)}
+.hero{background:var(--navy);border-radius:24px;color:#fff;overflow:hidden;position:relative;padding:36px 38px;margin-bottom:26px;box-shadow:var(--shadow-lg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:22px 22px;opacity:.5;mask-image:linear-gradient(100deg,transparent 55%,#000 100%);-webkit-mask-image:linear-gradient(100deg,transparent 55%,#000 100%)}
+.hero::after{content:"";position:absolute;right:-80px;top:-90px;width:320px;height:320px;border-radius:50%;border:54px solid rgba(10,125,146,.4)}
 .hero>*{position:relative;z-index:1}
-.hero .kicker{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em}
-.hero h1{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(26px,4vw,40px);margin:14px 0 10px;max-width:620px}
-.hero p.lead{color:#c8dde8;max-width:560px;font-size:15.5px}
-.hero-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.hstat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;min-width:128px}
-.hstat b{font-size:20px;display:block}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.07em}
+.hero .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-bright)}
+.hero h1{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.015em;font-size:clamp(27px,4vw,41px);margin:16px 0 12px;max-width:640px}
+.hero h1 .hl{color:var(--gold-bright);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:rgba(242,193,78,.55)}
+.hero p.lead{color:#c8dde8;max-width:580px;font-size:15.5px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-top:3px solid var(--teal);border-radius:14px;padding:13px 17px;min-width:132px}
+.hstat:nth-child(2){border-top-color:var(--gold-bright)}
+.hstat:nth-child(3){border-top-color:#5bb5a2}
+.hstat:nth-child(4){border-top-color:#7fb3d9}
+.hstat b{font-family:"Archivo",sans-serif;font-size:20px;font-weight:800;display:block;letter-spacing:-.01em}
 .hstat span{font-size:12px;color:#a9c6d4}
-.hero-cta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:0;padding:11px 20px;font-weight:700;font-size:14.5px;text-decoration:none;min-height:46px}
-.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-dark)}
+.hero-cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:0;padding:11px 20px;font-weight:700;font-size:14.5px;text-decoration:none;min-height:46px;transition:background .15s,border-color .15s,color .15s,transform .1s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:17px;height:17px}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(10,125,146,.35)}
+.btn-teal:hover{background:var(--teal-dark)}
 .btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:#e8f1f5}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark)}
 .btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* ===== Cards & sections ===== */
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:30px 0 14px;flex-wrap:wrap}
-.sec-head h2{font-size:21px;font-weight:800}
-.sec-head p{color:var(--muted);font-size:13.5px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:34px 0 16px;flex-wrap:wrap}
+.sec-head h2{font-family:"Archivo",sans-serif;font-size:21.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:11px}
+.sec-ic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center}
+.sec-ic svg{width:19px;height:19px}
+.sec-ic.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.sec-ic.red{background:var(--red-soft);color:var(--red-ink)}
+.sec-head p{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:760px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.paket{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
-.paket .tag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px}
+.paket{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .18s ease,box-shadow .18s ease}
+.paket:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.paket .tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:999px}
 .tag-full{background:var(--navy);color:#fff}
-.tag-twk{background:#e8eefc;color:#2b4c9a}.tag-tiu{background:var(--teal-soft);color:var(--teal-dark)}.tag-tkp{background:var(--gold-soft);color:#8a5f06}
-@media (prefers-color-scheme: dark){.tag-twk{background:#1b2c52;color:#a9c2f5}.tag-tkp{color:#eec25e}}
-.paket h3{font-size:18px;font-weight:800}
+.tag-twk{background:var(--twk-soft);color:var(--red-ink)}.tag-tiu{background:var(--teal-soft);color:var(--teal-dark)}.tag-tkp{background:var(--gold-soft);color:var(--gold-ink)}
+.paket h3{font-family:"Archivo",sans-serif;font-size:17.5px;font-weight:800;letter-spacing:-.01em}
 .paket p.desc{color:var(--muted);font-size:14px;flex:1}
-.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:600}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:600;border-top:1px dashed var(--line);padding-top:12px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta svg{width:15px;height:15px;color:var(--teal)}
 .meta b{color:var(--ink)}
 .pg-table{width:100%;border-collapse:collapse;font-size:14px}
 .pg-table th,.pg-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
-.pg-table th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pg-table th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
+.pg-table tr:last-child td{border-bottom:0}
 .pg-table td.num,.pg-table th.num{text-align:right;font-variant-numeric:tabular-nums}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.panel h3{font-size:16.5px;font-weight:800;margin-bottom:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.panel h3{font-family:"Archivo",sans-serif;font-size:16.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+.panel h3 svg{width:19px;height:19px;color:var(--teal-dark)}
+.panel h3 .tag{font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
 .panel p,.panel li{font-size:14.5px;color:var(--muted)}
 .panel ul{margin:8px 0 0;padding-left:20px}
 .panel li{margin-bottom:6px}
-.materi-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.materi-item:last-child{border-bottom:0}
-.materi-ic{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--teal-soft);display:grid;place-items:center;font-size:19px}
+.panel li::marker{color:var(--teal)}
+.materi-item{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.materi-item:last-child{border-bottom:0;padding-bottom:2px}
+.materi-item:first-of-type{padding-top:6px}
+.materi-ic{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center}
+.materi-ic svg{width:22px;height:22px}
+.materi-ic.red{background:var(--twk-soft);color:var(--red-ink)}
+.materi-ic.gold{background:var(--gold-soft);color:var(--gold-ink)}
 .materi-item b{font-size:14.5px;display:block}
 .materi-item p{font-size:13.5px;color:var(--muted)}
 .hist-empty{color:var(--muted);font-size:14px}
 .hist-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
 .hist-row:last-child{border-bottom:0}
-.badge{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
 .badge-pass{background:var(--green-soft);color:var(--green)}
-.badge-fail{background:var(--red-soft);color:var(--red)}
+.badge-fail{background:var(--red-soft);color:var(--red-ink)}
 
 /* ===== Analisis topik, drill topik & tren ===== */
 .expl{white-space:pre-line}
@@ -110,12 +145,12 @@ p{margin:0}
 .topic-row .tname{font-weight:700;font-size:14px;flex:1 1 170px}
 .topic-row .tmeta{font-size:12.5px;color:var(--muted);flex-basis:100%}
 .topic-row .bar{flex:1 1 140px;margin-top:0}
-.mini-btn{border:1.5px solid var(--teal);background:transparent;color:var(--teal-dark);border-radius:999px;padding:6px 14px;font-weight:700;font-size:12.5px;min-height:36px;white-space:nowrap}
+.mini-btn{border:1.5px solid var(--teal);background:transparent;color:var(--teal-dark);border-radius:999px;padding:6px 14px;font-weight:700;font-size:12.5px;min-height:36px;white-space:nowrap;transition:background .15s}
 .mini-btn:hover{background:var(--teal-soft)}
 .topic-grid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
 .topic-grid:last-child{margin-bottom:2px}
-.topic-chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;min-height:40px;color:var(--ink)}
-.topic-chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+.topic-chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;min-height:40px;color:var(--ink);transition:border-color .15s,color .15s,background .15s}
+.topic-chip:hover{border-color:var(--teal);color:var(--teal-dark);background:var(--teal-soft)}
 .topic-chip span{color:var(--muted);font-weight:600;font-size:12px}
 .trend-wrap{margin-bottom:16px}
 .trend-wrap h3{font-size:15px;font-weight:800;margin-bottom:2px}
@@ -123,104 +158,123 @@ p{margin:0}
 .navgrid{max-height:44vh;overflow-y:auto;padding-right:2px}
 
 /* ===== Exam ===== */
-.exam-top{position:sticky;top:0;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow);margin-bottom:16px}
-.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;background:var(--navy);color:#fff;padding:7px 16px;border-radius:11px}
+.exam-top{position:sticky;top:14px;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow);margin-bottom:16px}
+.timer{font-family:"Archivo",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;letter-spacing:.03em;background:var(--navy);color:#fff;padding:8px 17px;border-radius:11px;display:inline-flex;align-items:center;gap:8px}
+.timer svg{width:18px;height:18px}
 .timer.warn{background:var(--red)}
 .progress-wrap{flex:1;min-width:160px}
 .progress-wrap span{font-size:12.5px;color:var(--muted);font-weight:700}
 .progress{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:5px}
 .progress i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
 .exam-grid{display:grid;grid-template-columns:1fr 264px;gap:16px;align-items:start}
-.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.qcat{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.qcat{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-dark)}
 .qnum{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
 .qtext{font-size:16.5px;font-weight:600;margin:12px 0 18px;white-space:pre-line}
-.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:10px;font-size:15px;align-items:flex-start;min-height:52px;color:var(--ink)}
-.opt:hover{border-color:var(--teal)}
-.opt .letter{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13.5px;background:var(--surface)}
-.opt.sel{border-color:var(--teal);background:var(--teal-soft)}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:10px;font-size:15px;align-items:flex-start;min-height:52px;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--teal);background:var(--teal-soft)}
+.opt .letter{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13.5px;background:var(--surface);transition:background .15s,color .15s,border-color .15s}
+.opt.sel{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
 .opt.sel .letter{background:var(--teal);color:#fff;border-color:var(--teal)}
 .qnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .qnav .spacer{flex:1}
-.btn-flag{background:var(--gold-soft);color:#8a5f06;border:1.5px solid transparent}
+.btn-flag{background:var(--gold-soft);color:var(--gold-ink);border:1.5px solid transparent}
+.btn-flag svg{width:16px;height:16px}
 .btn-flag.on{border-color:var(--gold);font-weight:800}
-.navpanel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:sticky;top:96px}
+.navpanel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);position:sticky;top:110px}
 .navpanel h3{font-size:14px;font-weight:800;margin-bottom:4px}
 .navpanel p{font-size:12.5px;color:var(--muted);margin-bottom:12px}
 .navgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.navnum{aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);font-weight:700;font-size:13px;display:grid;place-items:center;min-height:36px;padding:0;color:var(--ink)}
+.navnum{aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);font-weight:700;font-size:13px;display:grid;place-items:center;min-height:36px;padding:0;color:var(--ink);transition:border-color .15s,background .15s}
+.navnum:hover{border-color:var(--teal)}
 .navnum.done{background:var(--teal);border-color:var(--teal);color:#fff}
 .navnum.flag{box-shadow:inset 0 0 0 2px var(--gold)}
 .navnum.cur{outline:2.5px solid var(--navy);outline-offset:1px}
+@media (prefers-color-scheme: dark){.navnum.cur{outline-color:var(--gold-bright)}}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 
 /* ===== Result ===== */
-.score-hero{background:var(--navy);color:#fff;border-radius:22px;padding:28px;text-align:center;margin-bottom:18px}
-.score-hero .total{font-family:"Fraunces",serif;font-size:58px;font-weight:900;line-height:1}
+.score-hero{background:var(--navy);color:#fff;border-radius:24px;padding:32px 28px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.score-hero::after{content:"";position:absolute;left:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;border:40px solid rgba(10,125,146,.35)}
+.score-hero>*{position:relative;z-index:1}
+.score-hero .total{font-family:"Archivo",sans-serif;font-size:60px;font-weight:800;line-height:1;letter-spacing:-.02em}
 .score-hero p{color:#b9d2de;font-size:14px}
 .cat-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
-.cat-bar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.cat-bar{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
 .cat-bar h3{font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.cat-bar .score{font-size:30px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.cat-bar .score{font-family:"Archivo",sans-serif;font-size:31px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .cat-bar .pg-note{font-size:12.5px;color:var(--muted)}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px;position:relative}
 .bar i{display:block;height:100%;background:var(--teal)}
 .bar i.fail{background:var(--red)}.bar i.pass{background:var(--green)}
-.review-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.review-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}
 .review-item .qtext{font-size:15.5px;margin:8px 0 12px}
 .ropt{border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;margin-bottom:8px;font-size:14.5px;display:flex;gap:10px;align-items:flex-start;background:var(--surface2)}
 .ropt.correct{border-color:var(--green);background:var(--green-soft)}
 .ropt.wrongpick{border-color:var(--red);background:var(--red-soft)}
 .ropt .pts{margin-left:auto;font-size:12px;font-weight:800;white-space:nowrap}
-.expl{background:var(--surface2);border-radius:11px;padding:13px 15px;font-size:14px;color:var(--muted);margin-top:10px}
+.expl{background:var(--surface2);border-left:3px solid var(--teal);border-radius:0 11px 11px 0;padding:13px 15px;font-size:14px;color:var(--muted);margin-top:10px}
 .expl b{color:var(--ink)}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;min-height:40px;color:var(--ink)}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;min-height:40px;color:var(--ink);transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--teal)}
 .chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 
 /* ===== Keranjang soal salah, analisis waktu, mode CAT ===== */
 .disp-row{display:flex;gap:8px;margin-top:16px}
-.disp-btn{flex:1;border:1.5px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px;color:var(--ink);text-align:left}
+.disp-btn{flex:1;border:1.5px solid var(--line);background:var(--surface2);border-radius:12px;padding:11px 13px;font-weight:700;font-size:13.5px;color:var(--ink);text-align:left;display:flex;gap:10px;align-items:flex-start}
+.disp-btn svg{width:20px;height:20px;flex:0 0 20px;margin-top:1px;color:var(--muted)}
 .disp-btn small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;margin-top:2px}
 .disp-btn.active{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark)}
-.basket-big{font-size:34px;font-weight:800;line-height:1.1}
+.disp-btn.active svg{color:var(--teal-dark)}
+.basket-big{font-family:"Archivo",sans-serif;font-size:34px;font-weight:800;line-height:1.1}
 .tkp-detail{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
 .tkp-detail h4{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
 .tkp-orow{display:flex;gap:9px;font-size:13.5px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .tkp-orow:last-child{border-bottom:0}
 .tkp-orow .sc{flex:0 0 auto;font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
 .tkp-orow .sc.s5{background:var(--green-soft);border-color:var(--green);color:var(--green)}
-.tkp-orow .sc.s1,.tkp-orow .sc.s2{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.tkp-orow .sc.s1,.tkp-orow .sc.s2{background:var(--red-soft);border-color:var(--red);color:var(--red-ink)}
 .time-table{width:100%;border-collapse:collapse;font-size:14px}
 .time-table th,.time-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
-.time-table th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.time-table th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
 .time-table td.num,.time-table th.num{text-align:right;font-variant-numeric:tabular-nums}
 #catInfo{display:none}
-#view-exam.cat-mode #catInfo{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#0b4f8a;color:#fff;border-radius:10px;padding:12px 18px;margin-bottom:12px;font-size:13.5px}
+#view-exam.cat-mode #catInfo{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;background:var(--cat-blue);color:#fff;border-radius:10px;padding:12px 18px;margin-bottom:12px;font-size:13.5px}
+#catInfo span{display:inline-flex;align-items:center;gap:7px}
+#catInfo svg{width:16px;height:16px;opacity:.85}
 #catInfo b{color:#ffd76a}
-#view-exam.cat-mode .exam-top{background:#0b4f8a;border-color:#0b4f8a;border-radius:10px}
+#view-exam.cat-mode .exam-top{background:var(--cat-blue);border-color:var(--cat-blue);border-radius:10px}
 #view-exam.cat-mode .exam-top .progress-wrap span{color:#cfe4f5}
-#view-exam.cat-mode .qcard{border-radius:8px;border-top:5px solid #0b4f8a}
+#view-exam.cat-mode .exam-top .timer{background:rgba(0,0,0,.28)}
+#view-exam.cat-mode .qcard{border-radius:8px;border-top:5px solid var(--cat-blue)}
 #view-exam.cat-mode .qtext{font-size:18px}
-#view-exam.cat-mode .qnum{font-size:15px;color:#0b4f8a}
-#view-exam.cat-mode .opt{border-radius:6px;background:#fff}
-#view-exam.cat-mode .navpanel{border-radius:8px;border-top:5px solid #0b4f8a}
+#view-exam.cat-mode .qnum{font-size:15px;color:var(--cat-blue)}
+@media (prefers-color-scheme: dark){#view-exam.cat-mode .qnum{color:#8fc3ec}}
+#view-exam.cat-mode .opt{border-radius:6px;background:#fff;color:#12222e}
+#view-exam.cat-mode .opt .letter{background:#fff;color:#12222e}
+#view-exam.cat-mode .opt.sel{background:#dceefb}
+#view-exam.cat-mode .navpanel{border-radius:8px;border-top:5px solid var(--cat-blue)}
 #view-exam.cat-mode .navpanel h3{text-transform:uppercase;letter-spacing:.05em;font-size:13px}
 
 /* ===== Modal ===== */
-.overlay{position:fixed;inset:0;background:rgba(6,24,38,.6);display:none;place-items:center;z-index:60;padding:18px}
+.overlay{position:fixed;inset:0;background:rgba(6,24,38,.62);backdrop-filter:blur(3px);display:none;place-items:center;z-index:60;padding:18px}
 .overlay.open{display:grid}
-.modal{background:var(--surface);border-radius:20px;max-width:480px;width:100%;padding:26px;box-shadow:var(--shadow)}
-.modal h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.modal{background:var(--surface);border-radius:20px;max-width:480px;width:100%;padding:26px;box-shadow:var(--shadow-lg);max-height:calc(100vh - 36px);overflow-y:auto}
+.modal h3{font-family:"Archivo",sans-serif;font-size:19px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
 .modal p,.modal li{font-size:14.5px;color:var(--muted)}
 .modal ul{padding-left:20px;margin:10px 0}
+.modal li{margin-bottom:4px}
 .modal .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .modal .row .btn{flex:1}
 .view{display:none}.view.active{display:block}
 
-footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7}
 
+@media (max-width:1080px){
+  .grid3{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:900px){
   .grid3,.cat-bars{grid-template-columns:1fr}
   .grid2{grid-template-columns:1fr}
@@ -230,15 +284,22 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
 }
 @media (max-width:760px){
   .sidebar{display:none}
-  .main{padding:16px 14px 90px}
-  .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px}
-  .mobilebar button{flex:1;background:transparent;border:0;color:#cfe2ec;border-radius:10px;font-size:11.5px;font-weight:700;padding:8px 4px;min-height:48px}
+  .main{padding:16px 14px 96px}
+  .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.12);z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -8px 24px rgba(6,33,56,.25)}
+  .mobilebar button{flex:1;background:transparent;border:0;color:#b9d2de;border-radius:10px;font-size:11px;font-weight:700;padding:7px 2px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  .mobilebar button svg{width:20px;height:20px}
   .mobilebar button.active{background:var(--teal);color:#fff}
-  .mobilebar button span{display:block;font-size:17px;margin-bottom:2px}
-  .hero{padding:24px 20px}
+  .hero{padding:26px 21px;border-radius:20px}
+  .hero::after{width:220px;height:220px;border-width:38px;right:-70px;top:-80px}
+  .hstat{min-width:calc(50% - 6px);flex:1}
   .navgrid{grid-template-columns:repeat(6,1fr)}
+  .exam-top{top:8px}
+  .qcard{padding:20px 17px}
+  .score-hero .total{font-size:48px}
+  .disp-row{flex-direction:column}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.sidebar,.mobilebar{display:none!important}.main{padding:10px}}
 </style>
 </head>
 <body>
@@ -246,21 +307,21 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-mark">🏛️</div>
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
       <div><b>Tryout CPNS</b><span>Latihan Soal SKD</span></div>
     </div>
     <div class="nav-label">Menu Utama</div>
-    <button class="nav-item active" data-nav="home"><span class="ic">🏠</span> Beranda</button>
-    <button class="nav-item" data-nav="tryout"><span class="ic">📝</span> Paket Tryout</button>
-    <button class="nav-item" data-nav="materi"><span class="ic">📚</span> Materi &amp; Passing Grade</button>
-    <button class="nav-item" data-nav="riwayat"><span class="ic">🏆</span> Riwayat Skor</button>
-    <button class="nav-item" data-nav="salah"><span class="ic">🧺</span> Soal Salah Saya</button>
+    <button class="nav-item active" data-nav="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9.5 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span> Beranda</button>
+    <button class="nav-item" data-nav="tryout"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span> Paket Tryout</button>
+    <button class="nav-item" data-nav="materi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Materi &amp; Passing Grade</button>
+    <button class="nav-item" data-nav="riwayat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span> Riwayat Skor</button>
+    <button class="nav-item" data-nav="salah"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span> Soal Salah Saya</button>
     <div class="nav-label">Kategori SKD</div>
-    <button class="nav-item" data-nav="lat-twk"><span class="ic">🇮🇩</span> Latihan TWK</button>
-    <button class="nav-item" data-nav="lat-tiu"><span class="ic">🧮</span> Latihan TIU</button>
-    <button class="nav-item" data-nav="lat-tkp"><span class="ic">🤝</span> Latihan TKP</button>
-    <button class="nav-item" data-nav="topik"><span class="ic">🎯</span> Drill per Topik</button>
-    <button class="nav-item" data-nav="tembus"><span class="ic">🎯</span> Topik Tembus 2026</button>
+    <button class="nav-item" data-nav="lat-twk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span> Latihan TWK</button>
+    <button class="nav-item" data-nav="lat-tiu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M16 14h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M16 18h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span> Latihan TIU</button>
+    <button class="nav-item" data-nav="lat-tkp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Latihan TKP</button>
+    <button class="nav-item" data-nav="topik"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Drill per Topik</button>
+    <button class="nav-item" data-nav="tembus"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg></span> Topik Tembus 2026</button>
     <div class="side-foot">
       <b>Passing Grade SKD 2026</b>
       <p>TWK 65 · TIU 80 · TKP 166<br>Skor maksimal total 550.<br>Menurut KepmenPANRB 674/2026.</p>
@@ -272,7 +333,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
     <section class="view active" id="view-home">
       <div class="hero">
         <span class="kicker">SELEKSI CPNS · SELEKSI KOMPETENSI DASAR (SKD)</span>
-        <h1>Latihan Tryout SKD Sampai Lewat Passing Grade</h1>
+        <h1>Latihan Tryout SKD Sampai Lewat <span class="hl">Passing Grade</span></h1>
         <p class="lead">Simulasi ujian dengan timer, navigator soal, dan tanda ragu-ragu — persis suasana CAT BKN. Selesai ujian, skor per kategori langsung dibandingkan dengan passing grade plus pembahasan tiap soal.</p>
         <div class="hero-stats">
           <div class="hstat"><b>220 Soal</b><span>Bank soal · 2 paket simulasi</span></div>
@@ -281,107 +342,107 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
           <div class="hstat"><b>100 Menit</b><span>Durasi SKD asli (110 soal)</span></div>
         </div>
         <div class="hero-cta">
-          <button class="btn btn-teal" onclick="openBrief('simulasi')">▶ Mulai Simulasi Full SKD</button>
+          <button class="btn btn-teal" onclick="openBrief('simulasi')"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11-7.2c.6-.4.6-1.4 0-1.8l-11-7.2c-.7-.4-1.6.1-1.6.9z"/></svg> Mulai Simulasi Full SKD</button>
           <button class="btn btn-white" onclick="goSection('materi')">Lihat Passing Grade</button>
         </div>
       </div>
 
       <div class="sec-head" id="anchor-tryout">
-        <div><h2>Pilih Paket Latihan</h2><p>Tryout lengkap untuk simulasi, atau latihan fokus per kategori.</p></div>
+        <div><h2><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>Pilih Paket Latihan</h2><p>Tryout lengkap untuk simulasi, atau latihan fokus per kategori.</p></div>
       </div>
       <div class="grid3">
         <article class="paket">
           <span class="tag tag-full">FORMAT ASLI · 110 SOAL</span>
           <h3>Simulasi Full SKD — Paket A</h3>
           <p class="desc">Satu paket penuh persis format asli KepmenPANRB 674/2026: TWK 30, TIU 35, TKP 45 dalam 100 menit. Skor maksimal 550 dan passing grade asli (TWK 65 · TIU 80 · TKP 166) berlaku penuh — gladi bersih sebelum hari H.</p>
-          <div class="meta"><span>📝 <b>110 soal</b></span><span>⏱️ <b>100 menit</b></span><span>🎯 Maks. <b>550</b></span></div>
-          <button class="btn btn-navy" onclick="openBrief('simulasi')">Mulai Simulasi Paket A →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>110 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>100 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Maks. <b>550</b></span></div>
+          <button class="btn btn-navy" onclick="openBrief('simulasi')">Mulai Simulasi Paket A <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-full">FORMAT ASLI · 110 SOAL BARU</span>
           <h3>Simulasi Full SKD — Paket B</h3>
           <p class="desc">Paket simulasi penuh kedua berisi 110 soal original yang sama sekali berbeda dari Paket A (TWK 30, TIU 35, TKP 45), mengikuti kisi-kisi dan tag topik yang sama. Ulangi simulasi berkali-kali tanpa menghafal soal paket pertama.</p>
-          <div class="meta"><span>📝 <b>110 soal</b></span><span>⏱️ <b>100 menit</b></span><span>🎯 Maks. <b>550</b></span></div>
-          <button class="btn btn-navy" onclick="openBrief('simulasiB')">Mulai Simulasi Paket B →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>110 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>100 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Maks. <b>550</b></span></div>
+          <button class="btn btn-navy" onclick="openBrief('simulasiB')">Mulai Simulasi Paket B <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-full">KERANJANG SOAL SALAH</span>
-          <h3>🧺 Soal Salah Saya</h3>
+          <h3>Soal Salah Saya</h3>
           <p class="desc">Setiap soal yang kamu jawab salah — atau TKP dengan skor di bawah 5 — dari tryout, simulasi, latihan, maupun drill otomatis tersimpan di sini dan tetap tersimpan antar sesi. Kerjakan ulang sampai benar dua kali berturut-turut untuk mengeluarkannya dari keranjang.</p>
-          <div class="meta"><span>🧺 <b id="basketCardCount">0 soal</b> di keranjang</span></div>
-          <button class="btn btn-navy" onclick="openBasketBrief()">Latih Soal Salah →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><b id="basketCardCount">0 soal</b> di keranjang</span></div>
+          <button class="btn btn-navy" onclick="openBasketBrief()">Latih Soal Salah <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-full">SIMULASI LENGKAP</span>
           <h3>Tryout SKD — Paket 1</h3>
           <p class="desc">Campuran TWK, TIU, dan TKP dalam satu sesi berurutan, seperti urutan soal di CAT. Cocok untuk mengukur kesiapan keseluruhan.</p>
-          <div class="meta"><span>📝 <b>36 soal</b></span><span>⏱️ <b>40 menit</b></span><span>🎯 Maks. <b>180</b></span></div>
-          <button class="btn btn-navy" onclick="openBrief('full')">Mulai Tryout →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>36 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>40 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Maks. <b>180</b></span></div>
+          <button class="btn btn-navy" onclick="openBrief('full')">Mulai Tryout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-full">TOPIK TEMBUS 2026</span>
           <h3>Paket Tembus 2026</h3>
           <p class="desc">30 soal original baru yang disusun dari topik paling sering keluar di laporan peserta (FR) dan kisi-kisi resmi terbaru: pengamalan Pancasila, Bahasa Indonesia, penalaran induktif, penalaran matriks, diskon bertingkat, sampai pola skor 5 poin TKP.</p>
-          <div class="meta"><span>📝 <b>30 soal</b></span><span>⏱️ <b>30 menit</b></span><span>🎯 Maks. <b>150</b></span></div>
-          <button class="btn btn-navy" onclick="openBrief('tembus')">Mulai Paket Tembus →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>30 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>30 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Maks. <b>150</b></span></div>
+          <button class="btn btn-navy" onclick="openBrief('tembus')">Mulai Paket Tembus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-twk">TWK</span>
           <h3>Tes Wawasan Kebangsaan</h3>
           <p class="desc">Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, dan bela negara. Benar = 5 poin, salah = 0.</p>
-          <div class="meta"><span>📝 <b>12 soal</b></span><span>⏱️ <b>15 menit</b></span><span>🎯 PG latihan <b>26</b></span></div>
-          <button class="btn btn-ghost" onclick="openBrief('TWK')">Latihan TWK →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>12 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>15 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>PG latihan <b>26</b></span></div>
+          <button class="btn btn-ghost" onclick="openBrief('TWK')">Latihan TWK <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-tiu">TIU</span>
           <h3>Tes Intelegensia Umum</h3>
           <p class="desc">Deret angka &amp; huruf, analogi, silogisme, dan hitungan cepat. Benar = 5 poin, salah = 0.</p>
-          <div class="meta"><span>📝 <b>12 soal</b></span><span>⏱️ <b>15 menit</b></span><span>🎯 PG latihan <b>28</b></span></div>
-          <button class="btn btn-ghost" onclick="openBrief('TIU')">Latihan TIU →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>12 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>15 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>PG latihan <b>28</b></span></div>
+          <button class="btn btn-ghost" onclick="openBrief('TIU')">Latihan TIU <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-tkp">TKP</span>
           <h3>Tes Karakteristik Pribadi</h3>
           <p class="desc">Soal situasional pelayanan publik, kerja tim, dan integritas. Tidak ada jawaban salah — tiap opsi bernilai 1–5, pilih yang paling tepat.</p>
-          <div class="meta"><span>📝 <b>12 soal</b></span><span>⏱️ <b>15 menit</b></span><span>🎯 PG latihan <b>44</b></span></div>
-          <button class="btn btn-ghost" onclick="openBrief('TKP')">Latihan TKP →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>12 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>15 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>PG latihan <b>44</b></span></div>
+          <button class="btn btn-ghost" onclick="openBrief('TKP')">Latihan TKP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-full">MODE CEPAT</span>
           <h3>Drill 10 Menit</h3>
           <p class="desc">15 soal acak dari seluruh bank soal (220 soal, Paket A + Paket B) untuk pemanasan harian. Skor dihitung dengan aturan yang sama.</p>
-          <div class="meta"><span>📝 <b>15 soal</b></span><span>⏱️ <b>10 menit</b></span><span>🎯 Acak TWK/TIU/TKP</span></div>
-          <button class="btn btn-navy" onclick="openBrief('drill')">Mulai Drill →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><b>15 soal</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>10 menit</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Acak TWK/TIU/TKP</span></div>
+          <button class="btn btn-navy" onclick="openBrief('drill')">Mulai Drill <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
         <article class="paket">
           <span class="tag tag-tiu">STRATEGI</span>
           <h3>Cara Lolos SKD</h3>
           <p class="desc">Passing grade bersifat per kategori — satu kategori di bawah ambang saja sudah menggugurkan, walau total skor tinggi. Prioritaskan kategori terlemahmu.</p>
-          <div class="meta"><span>📌 TWK 65 · TIU 80 · TKP 166</span></div>
-          <button class="btn btn-ghost" onclick="goSection('materi')">Baca Strateginya →</button>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>TWK 65 · TIU 80 · TKP 166</span></div>
+          <button class="btn btn-ghost" onclick="goSection('materi')">Baca Strateginya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         </article>
       </div>
 
       <div class="sec-head" id="anchor-salah">
-        <div><h2>🧺 Keranjang Soal Salah</h2><p>Soal-soal yang pernah kamu jawab kurang tepat, dikumpulkan otomatis dari semua mode latihan. Benar dua kali berturut-turut = soal keluar dari keranjang.</p></div>
+        <div><h2><span class="sec-ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>Keranjang Soal Salah</h2><p>Soal-soal yang pernah kamu jawab kurang tepat, dikumpulkan otomatis dari semua mode latihan. Benar dua kali berturut-turut = soal keluar dari keranjang.</p></div>
       </div>
       <div class="panel" id="basketPanel">
         <p class="hist-empty">Memuat keranjang…</p>
       </div>
 
       <div class="sec-head" id="anchor-topik">
-        <div><h2>🎯 Drill per Topik</h2><p>Latihan fokus satu topik saja — misalnya cuma penalaran matriks, cuma deret, atau cuma pelayanan publik — terpisah dari latihan per kategori. Cocok untuk menambal titik lemah yang terlihat di analisis hasil.</p></div>
+        <div><h2><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>Drill per Topik</h2><p>Latihan fokus satu topik saja — misalnya cuma penalaran matriks, cuma deret, atau cuma pelayanan publik — terpisah dari latihan per kategori. Cocok untuk menambal titik lemah yang terlihat di analisis hasil.</p></div>
       </div>
       <div class="panel" id="topicPanel">
         <p class="hist-empty">Memuat daftar topik…</p>
       </div>
 
       <div class="sec-head" id="anchor-materi">
-        <div><h2>Passing Grade &amp; Materi</h2><p>Ambang batas resmi SKD menurut KepmenPANRB Nomor 674 Tahun 2026 dan ringkasan yang diujikan.</p></div>
+        <div><h2><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Passing Grade &amp; Materi</h2><p>Ambang batas resmi SKD menurut KepmenPANRB Nomor 674 Tahun 2026 dan ringkasan yang diujikan.</p></div>
       </div>
       <div class="grid2">
         <div class="panel">
-          <h3>📊 Passing Grade SKD 2026 (Kebutuhan Umum)</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Passing Grade SKD 2026 (Kebutuhan Umum)</h3>
           <table class="pg-table">
             <tr><th>Kategori</th><th class="num">Jumlah Soal</th><th class="num">Skor Maks.</th><th class="num">Passing Grade</th></tr>
             <tr><td><b>TWK</b> — Wawasan Kebangsaan</td><td class="num">30</td><td class="num">150</td><td class="num"><b>65</b></td></tr>
@@ -393,20 +454,20 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
           <p style="margin-top:10px">Untuk kebutuhan khusus berlaku skema kumulatif: <b>cumlaude &amp; diaspora</b> — total ≥ 311 dan TIU ≥ 85; <b>penyandang disabilitas &amp; putra/putri Papua</b> — total ≥ 286 dan TIU ≥ 60. KepmenPANRB 674/2026 juga kembali membolehkan peserta memakai nilai SKD 2024 (NIK dan jenjang pendidikan sama, nilai memenuhi ambang 2026) — peserta yang memilih opsi ini tidak ikut tes SKD 2026.</p>
         </div>
         <div class="panel">
-          <h3>📚 Kisi-Kisi Resmi 2026 per Kategori</h3>
-          <div class="materi-item"><div class="materi-ic">🇮🇩</div><div><b>TWK — Lima Aspek</b><p>Nasionalisme, integritas, bela negara, <b>empat konsensus kebangsaan</b> (Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika), dan <b>Bahasa Indonesia</b> — termasuk memahami dan mengevaluasi informasi tertulis.</p></div></div>
-          <div class="materi-item"><div class="materi-ic">🧮</div><div><b>TIU — Verbal, Numerik, Figural</b><p>Verbal: silogisme, <b>penalaran induktif</b>, analitis. Numerik: berhitung, deret angka, perbandingan kuantitatif, soal cerita. Figural: serial, analogi, dan <b>penalaran matriks</b>.</p></div></div>
-          <div class="materi-item"><div class="materi-ic">🤝</div><div><b>TKP — Enam Aspek</b><p>Pelayanan publik, jejaring kerja, sosial budaya, <b>adaptasi terhadap perkembangan TIK</b>, profesionalisme, dan anti-radikalisme.</p></div></div>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Kisi-Kisi Resmi 2026 per Kategori</h3>
+          <div class="materi-item"><div class="materi-ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div><div><b>TWK — Lima Aspek</b><p>Nasionalisme, integritas, bela negara, <b>empat konsensus kebangsaan</b> (Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika), dan <b>Bahasa Indonesia</b> — termasuk memahami dan mengevaluasi informasi tertulis.</p></div></div>
+          <div class="materi-item"><div class="materi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M16 14h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M16 18h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div><div><b>TIU — Verbal, Numerik, Figural</b><p>Verbal: silogisme, <b>penalaran induktif</b>, analitis. Numerik: berhitung, deret angka, perbandingan kuantitatif, soal cerita. Figural: serial, analogi, dan <b>penalaran matriks</b>.</p></div></div>
+          <div class="materi-item"><div class="materi-ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>TKP — Enam Aspek</b><p>Pelayanan publik, jejaring kerja, sosial budaya, <b>adaptasi terhadap perkembangan TIK</b>, profesionalisme, dan anti-radikalisme.</p></div></div>
           <p style="margin-top:10px">⚠️ Perubahan redaksi 2024 → 2026: istilah “pilar negara” menjadi empat konsensus kebangsaan; analogi kata digantikan penalaran induktif; ketidaksamaan gambar digantikan penalaran matriks; TIK menjadi adaptasi terhadap perkembangan TIK. Latihan yang hanya mengandalkan analogi kata dan ketidaksamaan gambar sudah tidak sesuai bunyi kisi-kisi resmi.</p>
         </div>
       </div>
 
       <div class="sec-head" id="anchor-tembus">
-        <div><h2>🎯 Topik Tembus 2026 — yang Paling Sering Keluar</h2><p>Peringkat topik berdasarkan konsensus laporan peserta (FR) siklus 2023–2024 dan analisis situs persiapan gratis. BKN tidak menerbitkan statistik frekuensi per topik, jadi peringkat ini anekdot konsensus — bukan data resmi. Soal Paket Tembus 2026 di atas disusun original mengikuti topik-topik ini.</p></div>
+        <div><h2><span class="sec-ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg></span>Topik Tembus 2026 — yang Paling Sering Keluar</h2><p>Peringkat topik berdasarkan konsensus laporan peserta (FR) siklus 2023–2024 dan analisis situs persiapan gratis. BKN tidak menerbitkan statistik frekuensi per topik, jadi peringkat ini anekdot konsensus — bukan data resmi. Soal Paket Tembus 2026 di atas disusun original mengikuti topik-topik ini.</p></div>
       </div>
       <div class="grid3">
         <div class="panel">
-          <h3>🇮🇩 TWK — Peringkat Topik</h3>
+          <h3><span class="tag tag-twk">TWK</span> Peringkat Topik</h3>
           <ul>
             <li><b>Pengamalan Pancasila dalam kasus</b> — disebut “pasti keluar” tiap tahun: mengenali sila dari perilaku (musyawarah → sila 4; toleransi/gotong royong → jebakan sila 1/3/5), kedudukan Pancasila, dan sejarahnya (BPUPKI 1 Juni 1945, Piagam Jakarta 22 Juni, pengesahan PPKI 18 Agustus 1945).</li>
             <li><b>UUD 1945 &amp; lembaga negara pasca-amandemen</b> — gugus pasal yang berulang: Pasal 1, 27 ayat (3) &amp; 30, seri 28 (terutama 28I), 35–36C; kewenangan MPR/DPR/DPD/MA/MK/KY; beda grasi, amnesti, abolisi.</li>
@@ -418,7 +479,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
           <p style="margin-top:10px">Gaya soal TWK kini dominan <b>HOTS berbasis kasus</b> — vignette panjang yang menguji penerapan nilai; hafalan murni berkurang, tetapi tidak hilang.</p>
         </div>
         <div class="panel">
-          <h3>🧮 TIU — Peringkat Topik</h3>
+          <h3><span class="tag tag-tiu">TIU</span> Peringkat Topik</h3>
           <ul>
             <li><b>Deret angka</b> — selisih dua tingkat, pola ×2+1, selisih prima, deret selang-seling, mirip Fibonacci.</li>
             <li><b>Silogisme / penarikan kesimpulan</b> — premis semua/sebagian/tidak ada; kesimpulan harus pasti benar.</li>
@@ -430,7 +491,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
           <p style="margin-top:10px">⚠️ Sinonim/antonim/analogi kata masih digeber banyak bank soal lama, tetapi <b>tidak tercantum</b> dalam kisi-kisi verbal resmi 2024 maupun 2026. Perlakukan sebagai asuransi murah — jangan sampai menggeser latihan silogisme, induktif, dan analitis.</p>
         </div>
         <div class="panel">
-          <h3>🤝 TKP — Peringkat Topik &amp; Pola Skor 5</h3>
+          <h3><span class="tag tag-tkp">TKP</span> Peringkat Topik &amp; Pola Skor 5</h3>
           <ul>
             <li><b>Pelayanan publik</b> — aspek dominan: warga marah, berkas kurang, antrean menjelang jam tutup, permintaan melompati prosedur, layanan untuk lansia/disabilitas, konflik kanal digital vs. manual.</li>
             <li><b>Profesionalisme</b> — perintah atasan yang tidak patut, mengakui kesalahan, tugas di luar uraian jabatan, tenggat vs. kualitas.</li>
@@ -444,7 +505,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
       </div>
       <div class="grid2" style="margin-top:16px">
         <div class="panel">
-          <h3>🗓️ Tema Khas 2026</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> Tema Khas 2026</h3>
           <ul>
             <li><b>Fakta resmi:</b> seleksi CPNS 2026 dibuka 27 November 2026 dengan 154.052 formasi; SKD/SKB dijadwalkan Januari–Maret 2027 (KemenPANRB &amp; BKN). Blok formasi terbesar: kehutanan 70.000, dosen/tendik 26.614, hukum/HAM/peradilan/pemasyarakatan 19.016, nakes 13.362.</li>
             <li><b>Fakta resmi:</b> KUHP baru (UU 1/2023) dan KUHAP baru (UU 20/2025) berlaku sejak 2 Januari 2026 — tonggak hukum 2026 di sekitar tema “negara hukum” TWK.</li>
@@ -454,7 +515,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
           </ul>
         </div>
         <div class="panel">
-          <h3>🔗 Sumber — Gratis vs. Berbayar</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Sumber — Gratis vs. Berbayar</h3>
           <ul>
             <li><b>Resmi (gratis):</b> <a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener">JDIH KemenPANRB — KepmenPANRB 674/2026</a> (berlaku, ditetapkan 19 Nov 2026); <a href="https://www.menpan.go.id/posts/seleksi-cpns-2026-segera-dibuka-total-kebutuhan-sebesar-154052" target="_blank" rel="noopener">KemenPANRB — 154.052 formasi</a>; <a href="https://www.bkn.go.id/pemerintah-matangkan-kesiapan-seleksi-casn-2026-2027-prof-zudan-portal-bkn-sudah-dibuka-dan-pppk-bisa-ikut-daftar-cpns/" target="_blank" rel="noopener">BKN — kesiapan CASN 2026–2027</a>; simulasi CAT resmi BKN adalah satu-satunya latihan resmi yang sepenuhnya gratis (soal dummy, untuk pembiasaan).</li>
             <li><b>Berita &amp; artikel gratis:</b> <a href="https://www.topik.id/kisi-kisi-skd-cpns-2026-resmi-lengkap-dengan-materi-twk-tiu-dan-tkp" target="_blank" rel="noopener">Topik.id — kisi-kisi 2026 &amp; tabel perubahan</a>; <a href="https://www.tirtayasa.id/passing-grade-skd-cpns-2026-nilai-minimal-twk-tiu-tkp" target="_blank" rel="noopener">Tirtayasa — passing grade 2026</a>; <a href="https://janalokajournal.id/materi-passing-grade-cpns-menurut-kepmenpanrb-nomor-674-tahun-2026/" target="_blank" rel="noopener">Janaloka — ringkasan Kepmen 674/2026</a>.</li>
@@ -466,7 +527,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
       </div>
 
       <div class="sec-head" id="anchor-riwayat">
-        <div><h2>Riwayat &amp; Tren Skor</h2><p>Hasil tryout dan simulasi yang kamu selesaikan selama halaman ini terbuka, digambar sebagai grafik tren antar percobaan.</p></div>
+        <div><h2><span class="sec-ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Riwayat &amp; Tren Skor</h2><p>Hasil tryout dan simulasi yang kamu selesaikan selama halaman ini terbuka, digambar sebagai grafik tren antar percobaan.</p></div>
       </div>
       <div class="panel" id="historyPanel">
         <p class="hist-empty">Belum ada tryout yang diselesaikan. Mulai paket pertamamu di atas 👆</p>
@@ -478,10 +539,10 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
     <!-- ============ EXAM ============ -->
     <section class="view" id="view-exam">
       <div id="catInfo">
-        <span>👤 Peserta: <b>Peserta Latihan</b></span>
-        <span>🪪 No. Peserta: <b>SKD-2026-0001</b></span>
-        <span>📋 Ujian: <b id="catExamName">SKD — Seleksi Kompetensi Dasar</b></span>
-        <span>🏛️ Lokasi: <b>CAT BKN (Simulasi)</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Peserta: <b>Peserta Latihan</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> No. Peserta: <b>SKD-2026-0001</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg> Ujian: <b id="catExamName">SKD — Seleksi Kompetensi Dasar</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Lokasi: <b>CAT BKN (Simulasi)</b></span>
       </div>
       <div class="exam-top">
         <div class="timer" id="timer">40:00</div>
@@ -489,7 +550,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
           <span id="progressLabel">Terjawab 0 dari 36 soal</span>
           <div class="progress"><i id="progressBar"></i></div>
         </div>
-        <button class="btn btn-teal" onclick="askFinish()">✓ Selesai Ujian</button>
+        <button class="btn btn-teal" onclick="askFinish()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Selesai Ujian</button>
       </div>
       <div class="exam-grid">
         <div class="qcard">
@@ -498,10 +559,10 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
           <div class="qtext" id="qText"></div>
           <div id="qOpts"></div>
           <div class="qnav">
-            <button class="btn btn-ghost" id="btnPrev" onclick="move(-1)">← Sebelumnya</button>
-            <button class="btn btn-flag" id="btnFlag" onclick="toggleFlag()">🚩 Ragu-ragu</button>
+            <button class="btn btn-ghost" id="btnPrev" onclick="move(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Sebelumnya</button>
+            <button class="btn btn-flag" id="btnFlag" onclick="toggleFlag()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg> Ragu-ragu</button>
             <span class="spacer"></span>
-            <button class="btn btn-navy" id="btnNext" onclick="move(1)">Berikutnya →</button>
+            <button class="btn btn-navy" id="btnNext" onclick="move(1)">Berikutnya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </div>
         <aside class="navpanel">
@@ -525,20 +586,20 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
         <p id="resVerdict" style="font-size:16px;color:#fff;font-weight:700;margin-top:6px"></p>
         <p id="resMeta"></p>
         <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button class="btn btn-teal" onclick="showReview('all')">📖 Lihat Pembahasan</button>
-          <button class="btn btn-white" onclick="backHome()">← Kembali ke Beranda</button>
+          <button class="btn btn-teal" onclick="showReview('all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Lihat Pembahasan</button>
+          <button class="btn btn-white" onclick="backHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Kembali ke Beranda</button>
         </div>
       </div>
       <div class="cat-bars" id="catBars"></div>
       <div class="grid2" style="margin-bottom:18px">
-        <div class="panel" id="basketSummary"><h3>🧺 Keranjang Soal Salah</h3><p>—</p></div>
-        <div class="panel" id="timeSummary"><h3>⏱️ Ringkasan Waktu</h3><p>—</p></div>
+        <div class="panel" id="basketSummary"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Keranjang Soal Salah</h3><p>—</p></div>
+        <div class="panel" id="timeSummary"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Ringkasan Waktu</h3><p>—</p></div>
       </div>
-      <div class="sec-head"><div><h2>Analisis Waktu per Soal</h2><p>Waktu pengerjaan dicatat per soal selama ujian. Patokan pacing SKD asli: 110 soal dalam 100 menit ≈ 55 detik per soal.</p></div></div>
+      <div class="sec-head"><div><h2><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Analisis Waktu per Soal</h2><p>Waktu pengerjaan dicatat per soal selama ujian. Patokan pacing SKD asli: 110 soal dalam 100 menit ≈ 55 detik per soal.</p></div></div>
       <div class="panel" id="timeAnalysis" style="margin-bottom:18px"></div>
-      <div class="sec-head"><div><h2>Analisis per Topik</h2><p>Topik diurutkan dari pencapaian terendah — di situlah poinmu paling banyak hilang. Untuk TKP, “kurang tepat” berarti memilih opsi di bawah skor 5.</p></div></div>
+      <div class="sec-head"><div><h2><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>Analisis per Topik</h2><p>Topik diurutkan dari pencapaian terendah — di situlah poinmu paling banyak hilang. Untuk TKP, “kurang tepat” berarti memilih opsi di bawah skor 5.</p></div></div>
       <div class="panel" id="topicAnalysis" style="margin-bottom:18px"></div>
-      <div class="sec-head"><div><h2>Pembahasan Soal</h2><p>Jawabanmu dibandingkan dengan kunci, lengkap dengan penjelasan.</p></div></div>
+      <div class="sec-head"><div><h2><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Pembahasan Soal</h2><p>Jawabanmu dibandingkan dengan kunci, lengkap dengan penjelasan.</p></div></div>
       <div class="filter-row">
         <button class="chip active" data-filter="all" onclick="showReview('all')">Semua</button>
         <button class="chip" data-filter="wrong" onclick="showReview('wrong')">Yang Kurang Tepat</button>
@@ -553,11 +614,11 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
 
 <!-- Mobile bottom nav -->
 <nav class="mobilebar">
-  <button data-nav="home" class="active"><span>🏠</span>Beranda</button>
-  <button data-nav="tryout"><span>📝</span>Tryout</button>
-  <button data-nav="materi"><span>📚</span>Materi</button>
-  <button data-nav="tembus"><span>🎯</span>Tembus</button>
-  <button data-nav="riwayat"><span>🏆</span>Riwayat</button>
+  <button data-nav="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9.5 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>Beranda</button>
+  <button data-nav="tryout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Tryout</button>
+  <button data-nav="materi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Materi</button>
+  <button data-nav="tembus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>Tembus</button>
+  <button data-nav="riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Riwayat</button>
 </nav>
 
 <!-- Brief modal -->
@@ -568,12 +629,12 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;text-align:center}
     <ul id="briefRules"></ul>
     <p style="font-weight:700;color:var(--ink);margin-top:14px">Tampilan ujian</p>
     <div class="disp-row">
-      <button type="button" class="disp-btn active" id="dispStd" onclick="setDisplayMode('standar')">🖥️ Standar<small>Tampilan latihan biasa (default)</small></button>
-      <button type="button" class="disp-btn" id="dispCat" onclick="setDisplayMode('cat')">🏛️ Mode CAT BKN<small>Satu soal per layar penuh, palet nomor, panel info peserta — mirip aplikasi CAT asli</small></button>
+      <button type="button" class="disp-btn active" id="dispStd" onclick="setDisplayMode('standar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>Standar<small>Tampilan latihan biasa (default)</small></span></button>
+      <button type="button" class="disp-btn" id="dispCat" onclick="setDisplayMode('cat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg><span>Mode CAT BKN<small>Satu soal per layar penuh, palet nomor, panel info peserta — mirip aplikasi CAT asli</small></span></button>
     </div>
     <div class="row">
       <button class="btn btn-ghost" onclick="closeBrief()">Batal</button>
-      <button class="btn btn-teal" onclick="confirmStart()">Mulai Sekarang →</button>
+      <button class="btn btn-teal" onclick="confirmStart()">Mulai Sekarang <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
     </div>
   </div>
 </div>
@@ -1240,7 +1301,7 @@ function finishExam(){
   });
   document.getElementById("catBars").innerHTML = bars;
   var bres = updateBasket();
-  document.getElementById("basketSummary").innerHTML = '<h3>🧺 Keranjang Soal Salah</h3>'
+  document.getElementById("basketSummary").innerHTML = '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Keranjang Soal Salah</h3>'
     + '<p>Sesi ini: <b style="color:var(--ink)">'+bres.wrong+' soal</b> kurang tepat · <b style="color:var(--ink)">'+bres.added+' soal baru</b> masuk keranjang'
     + (bres.removed ? ' · <b style="color:var(--ink)">'+bres.removed+' soal keluar</b> keranjang (benar 2x berturut-turut 🎉)' : '')
     + '.</p><p style="margin-top:6px">Total isi keranjang sekarang: <b style="color:var(--ink)">'+bres.total+' soal</b>. '+(bres.total ? 'Kerjakan ulang lewat menu Soal Salah Saya di beranda.' : 'Keranjang kosong — pertahankan!')+'</p>';
@@ -1266,7 +1327,7 @@ function renderTimeAnalysis(){
   var per = {}, cnt = {};
   state.questions.forEach(function(q,i){ per[q.cat] = (per[q.cat]||0) + (times[i]||0); cnt[q.cat] = (cnt[q.cat]||0) + 1; });
   var lq = longest >= 0 ? state.questions[longest] : null;
-  document.getElementById("timeSummary").innerHTML = '<h3>⏱️ Ringkasan Waktu</h3>'
+  document.getElementById("timeSummary").innerHTML = '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Ringkasan Waktu</h3>'
     + '<p>Rata-rata <b style="color:var(--ink)">'+avg.toFixed(1)+' detik/soal</b> (target pacing ±55 dtk) · total waktu terpakai <b style="color:var(--ink)">'+fmtSec(total)+'</b>'
     + (lq ? ' · soal terlama: <b style="color:var(--ink)">No. '+(longest+1)+'</b> ('+fmtSec(longestVal)+')' : '') + '.</p>';
   var html = '<p style="margin-bottom:10px">Rata-rata keseluruhan: <b>'+avg.toFixed(1)+' detik per soal</b> dari '+n+' soal · total waktu terpakai '+fmtSec(total)+'.</p>';
